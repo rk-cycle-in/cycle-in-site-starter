@@ -1,0 +1,15 @@
+# Your site's settings. Everything is optional; these are the defaults.
+# Title, author and description come from the repo itself unless you set them here: its name,
+# its owner, and the About text on its GitHub page.
+# title: My cycle-in site
+# author: Anonymous
+# description: Posts published from cycle-in.
+lang: en
+theme: plain
+# The "Made with cycle-in" line at the foot of every page. Set to false to remove it.
+credit: true
+# For a custom domain, give its full address; otherwise the address comes from the repo's name.
+# url: https://example.com/
+# "Get it by email" on each category page and in the footer: a link to a reader-side
+# feed-to-email service, with {feed} where the feed's address goes. Set to false to remove it.
+# email_link: https://feedrabbit.com/subscriptions/new?url={feed}

@@ -1,0 +1,48 @@
+# Builds your site from site.yaml and posts/, and puts it on GitHub Pages. The build is
+# rk-cycle-in/cycle-in-site at v1, so its fixes reach your site at its next build with nothing for
+# you to do. Only the deploy job can publish; the build can only read this repo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  # Run workflow: builds without a commit, such as after turning Pages on.
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build the site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: rk-cycle-in/cycle-in-site@v1
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: _site
+
+  deploy:
+    name: deploy to Pages
+    needs: build
+    # Settings → Secrets and variables → Actions → Variables: DEPLOY_PAGES = true, once Pages is on.
+    if: vars.DEPLOY_PAGES == 'true'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
